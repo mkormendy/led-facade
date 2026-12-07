@@ -1,9 +1,9 @@
 # Stone façade LED matrix
 
-Revision 02 — modular GitHub Pages package.
+Static project documentation published with GitHub Pages.
 
-## Deploy
-Extract the ZIP and upload its contents (including the css, js and images directories) to the root of the `main` branch of `mkormendy/led-facade`. Do not upload the ZIP itself or wrap the files in an extra folder. In Settings → Pages select Deploy from a branch, main, / (root).
+## Open locally and sync
+Open `index.html` from the checkout, or serve the repository root with `python3 -m http.server`. Run `git pull --ff-only` from the checkout on `main` to get updates. GitHub Pages publishes the root of `main`.
 
 Site: https://mkormendy.github.io/led-facade/
 
