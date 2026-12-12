@@ -119,3 +119,12 @@ body:has(.history-viewer[open]) {
     break-inside: avoid;
   }
 }
+
+[data-zoom-image] {
+  display: block;
+  cursor: zoom-in;
+}
+
+[data-zoom-image] img {
+  display: block;
+}

@@ -1,3 +1,21 @@
+document.body.insertAdjacentHTML("beforeend", `
+<dialog class="history-viewer" aria-labelledby="history-viewer-title">
+  <div class="history-viewer-toolbar">
+    <h2 id="history-viewer-title">Diagram</h2>
+    <div class="history-zoom">
+      <button type="button" data-zoom-out aria-label="Zoom out">−</button>
+      <button type="button" data-zoom-reset>Fit</button>
+      <button type="button" data-zoom-in aria-label="Zoom in">+</button>
+      <output aria-live="polite" data-zoom-level>Fit</output>
+      <button type="button" data-close autofocus>Close</button>
+    </div>
+  </div>
+  <div class="history-viewer-stage" tabindex="0" aria-label="Diagram viewport">
+    <div class="history-viewer-canvas"><img alt=""></div>
+  </div>
+</dialog>
+`);
+
 const viewer = document.querySelector(".history-viewer");
 const stage = viewer.querySelector(".history-viewer-stage");
 const image = viewer.querySelector("img");
@@ -14,12 +32,13 @@ function fitImage() {
   if (!viewer.open || !image.naturalWidth) return;
   const padding = 20;
   const fit = Math.min(
-    (stage.clientWidth - padding) / image.naturalWidth,
-    (stage.clientHeight - padding) / image.naturalHeight,
+    (stage.offsetWidth - padding) / image.naturalWidth,
+    (stage.offsetHeight - padding) / image.naturalHeight,
   );
   const scale = fit * scales[zoomIndex];
   image.style.width = Math.max(1, Math.floor(image.naturalWidth * scale)) + "px";
   image.style.height = Math.max(1, Math.floor(image.naturalHeight * scale)) + "px";
+  image.style.visibility = "visible";
 }
 
 function setZoom(index) {
@@ -43,13 +62,15 @@ function setZoom(index) {
   }
 }
 
-document.querySelectorAll(".history-image").forEach(link => {
+document.querySelectorAll(".history-image, [data-zoom-image]").forEach(link => {
+  if (typeof viewer.showModal === "function") link.setAttribute("aria-haspopup", "dialog");
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (typeof viewer.showModal !== "function") return;
     event.preventDefault();
     title.textContent = link.querySelector("img").alt;
     image.alt = title.textContent;
+    image.style.visibility = "hidden";
     image.src = link.href;
     viewer.showModal();
     setZoom(0);
