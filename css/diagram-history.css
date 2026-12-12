@@ -1,0 +1,121 @@
+.history-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(240px, 78vw, 304px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 2px 2px 14px;
+}
+
+.history-row figure {
+  margin: 0;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.history-image {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eff1ef;
+  cursor: zoom-in;
+}
+
+.history-image img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.history-row figcaption h3 {
+  margin: 8px 0 3px;
+}
+
+.history-row figcaption p {
+  margin: 0 0 4px;
+}
+
+body:has(.history-viewer[open]) {
+  overflow: hidden;
+}
+
+.history-viewer {
+  display: none;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.history-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.history-viewer-toolbar, .history-zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history-viewer-toolbar {
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-viewer-toolbar h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.history-zoom output {
+  min-width: 4ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-viewer-stage {
+  overflow: auto;
+  background: #eff1ef;
+}
+
+.history-viewer-canvas {
+  display: grid;
+  place-items: center;
+  width: max-content;
+  height: max-content;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+.history-viewer-canvas img {
+  display: block;
+  max-width: none;
+  border-radius: 0;
+}
+
+@media print {
+  .history-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .history-row figure {
+    break-inside: avoid;
+  }
+}

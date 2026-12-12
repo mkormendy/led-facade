@@ -1,0 +1,34 @@
+<svg viewBox="0 0 1160 760" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .t { font: 700 18px sans-serif; fill: #f5f5f5; }
+    .s { font: 600 13px sans-serif; fill: #d0d0d0; }
+    .n { font: 700 14px sans-serif; fill: #ffffff; }
+    .c { fill: #e2b53a; }
+    .h { fill: #8c939d; }
+    .rail { fill: #9a9a9a; }
+    .bg { fill: #1c1c1f; }
+    .sep { stroke: #666; stroke-dasharray: 8 10; stroke-width: 2; }
+  </style>
+
+  <rect x="0" y="0" width="1160" height="760" class="bg"/>
+  <text x="30" y="40" class="t">Panel 2 — updated projected matrix</text>
+  <text x="30" y="64" class="s">Measured columns 1–3 set to 40 visible pixels. Reserve pixel added at start.</text>
+
+  <text x="120" y="110" class="t">Left return</text>
+  <text x="420" y="110" class="t">Front face</text>
+  <text x="950" y="110" class="t">Right return</text>
+
+  <!-- section separators -->
+  <line x1="310" y1="130" x2="310" y2="650" class="sep"/>
+  <line x1="875" y1="130" x2="875" y2="650" class="sep"/>
+
+  <!-- bottom rail -->
+  <rect x="30" y="610" width="1090" height="20" rx="8" class="rail"/>
+
+  <!-- reserve pixel -->
+  <circle cx="45" cy="565" r="8" class="h"/>
+  <text x="28" y="545" class="s">reserve</text>
+
+  <!-- helper note -->
+  <text x="30" y="700" class="s">Gold = projected visible pixels  ·  Gray = hidden / reserve pixel  ·  Serpentine starts at top left and goes downward first.</text>
+</svg>

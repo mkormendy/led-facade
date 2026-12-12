@@ -9,8 +9,9 @@ Site: https://mkormendy.github.io/led-facade/
 
 ## Maintain
 - `index.html`: project specifications, revision log and page structure.
+- `diagram-history.html`: captioned diagram comparisons ordered newest first by topic.
 - `css/styles.css`: responsive styling.
 - `js/app.js`: worksheet, calculator, local storage and import/export.
-- `images/`: approved illustration and reference diagrams.
+- `images/`: site references and the source assets for the diagram history.
 
 Worksheet state is browser-local. Export JSON before changing browser or device and import it on the hosted site. No server or build step is required. Electrical specifications marked provisional require verification. The repository and images may be public; review images for identifying details before uploading.
