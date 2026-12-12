@@ -12,3 +12,12 @@
   font-weight: 500;
   color: var(--muted);
 }
+
+.pixel-address {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#entries small {
+  display: block;
+}

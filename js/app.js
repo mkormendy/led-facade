@@ -10,8 +10,7 @@ function recordedPixelRows() {
     column: index + 1,
     direction: index % 2 ? "Up" : "Down",
     visible: last - first + 1,
-    before: index === 0 ? first - 1 : 0,
-    after: index + 1 < panelOneRuns.length ? panelOneRuns[index + 1][0] - last - 1 : 0,
+    before: first - (index === 0 ? 0 : panelOneRuns[index - 1][1]) - 1,
     lowest: "",
     inject: false,
   }));
@@ -21,7 +20,6 @@ function recordedPixelRows() {
     direction: column === 1 ? "Down" : "Up",
     visible: 40,
     before: "",
-    after: "",
     lowest: "",
     inject: false,
   }));
@@ -32,6 +30,7 @@ function loadMissingRecordedRows() {
   const key = row => row.panel + ":" + Number(row.column);
   const known = new Set(state.rows.map(key));
   const missing = recordedPixelRows().filter(row => !known.has(key(row)));
+  for (const row of missing) carryHiddenBefore(row);
   state.rows.push(...missing);
   save();
   render();
@@ -41,7 +40,66 @@ function loadMissingRecordedRows() {
 }
 
 
-const P=['P1','P2','P3','P4','P5'];const tasks=['Confirm lightweight PVC product class and remaining stock','Verify final upper and lower rails and common level datum','String panels and count actual visible and hidden pixels','Verify physical data order and side returns','Test IDC fit, contact resistance and full-white current','Measure voltage drop at farthest pixel','Determine isolated power zones and fuse ratings','Confirm controller count, connector ratings and mounting holes','Generate WLED ledmap.json and keep hidden pixels black','Test diagonal candy stripes and seasonal removal'];let state={rows:recordedPixelRows(),checks:{},notes:''};try{let s=localStorage.getItem('facade-led-v1');if(s)state=JSON.parse(s)}catch(e){};const $=id=>document.getElementById(id);function save(){state.notes=$('notes').value;try{localStorage.setItem('facade-led-v1',JSON.stringify(state))}catch(e){}}
+const P=['P1','P2','P3','P4','P5'];const tasks=['Confirm lightweight PVC product class and remaining stock','Verify final upper and lower rails and common level datum','String panels and count actual visible and hidden pixels','Verify physical data order and side returns','Test IDC fit, contact resistance and full-white current','Measure voltage drop at farthest pixel','Determine isolated power zones and fuse ratings','Confirm controller count, connector ratings and mounting holes','Generate WLED ledmap.json and keep hidden pixels black','Test diagonal candy stripes and seasonal removal'];let state={rows:recordedPixelRows(),checks:{},notes:''};try{let s=localStorage.getItem('facade-led-v1');if(s){state=JSON.parse(s);migratePixelRows(state.rows)}}catch(e){};const $=id=>document.getElementById(id);function save(){state.notes=$('notes').value;try{localStorage.setItem('facade-led-v1',JSON.stringify(state))}catch(e){}}
+
+
+function hasPixelCount(value) {
+  return value !== "" && value != null && Number.isSafeInteger(Number(value)) && Number(value) >= 0;
+}
+
+function carryHiddenBefore(row) {
+  const previous = state.rows.find(candidate =>
+    candidate.panel === row.panel && Number(candidate.column) === Number(row.column) - 1 &&
+    Number(candidate.trailingHidden) > 0
+  );
+  if (!previous) return;
+  if (!hasPixelCount(row.before)) row.beforePending = true;
+  row.before = previous.trailingHidden;
+  delete previous.trailingHidden;
+}
+
+function migratePixelRows(rows) {
+  const grouped = new Map();
+  for (const row of rows) {
+    if (!grouped.has(row.panel)) grouped.set(row.panel, []);
+    grouped.get(row.panel).push(row);
+  }
+  for (const panelRows of grouped.values()) {
+    panelRows.sort((a, b) => Number(a.column) - Number(b.column));
+    panelRows.forEach((row, index) => {
+      if (!Object.hasOwn(row, "after")) return;
+      const successor = panelRows[index + 1];
+      const adjacent = successor && Number(successor.column) === Number(row.column) + 1;
+      if (adjacent) {
+        const pending = !hasPixelCount(row.after) || !hasPixelCount(successor.before) || successor.beforePending;
+        const count = (Number(row.after) || 0) + (Number(successor.before) || 0);
+        successor.before = pending && count === 0 ? "" : count;
+        if (pending && count > 0) successor.beforePending = true;
+      } else if (Number(row.after) > 0) {
+        row.trailingHidden = (Number(row.trailingHidden) || 0) + Number(row.after);
+      }
+      delete row.after;
+    });
+  }
+}
+
+function pixelAddresses(entries) {
+  let address = 1;
+  return entries.map(({ row }, index) => {
+    const column = Number(row.column);
+    const next = entries[index + 1]?.row;
+    if (address === null || column !== index + 1 || (next && Number(next.column) === column) ||
+        !hasPixelCount(row.before) || row.beforePending || !hasPixelCount(row.visible)) {
+      address = null;
+      return ["", ""];
+    }
+    const visible = Number(row.visible);
+    const start = address + Number(row.before);
+    const end = start + visible - 1;
+    address = end + 1 + (Number(row.trailingHidden) || 0);
+    return visible ? [start, end] : ["", ""];
+  });
+}
 
 function pixelGroups() {
   const groups = new Map(P.map(panel => [panel, []]));
@@ -50,32 +108,34 @@ function pixelGroups() {
     if (!groups.has(panel)) groups.set(panel, []);
     groups.get(panel).push({ row, index });
   });
+  for (const entries of groups.values()) entries.sort((a, b) => Number(a.row.column) - Number(b.row.column));
   return groups;
 }
 
 function panelSummary(entries, panel) {
   if (!entries.length) return "Visible: — · Concealed: — · Physical: —";
   const rows = entries.map(entry => entry.row);
-  const known = value => value !== "" && value != null && Number.isFinite(Number(value));
-  const visibleCounts = rows.map(row => row.visible).filter(known);
-  const concealedCounts = rows.flatMap(row => [row.before, row.after]).filter(known);
+  const visibleCounts = rows.map(row => row.visible).filter(hasPixelCount);
+  const concealedCounts = rows.map(row => row.before).filter(hasPixelCount);
   const sum = counts => counts.reduce((total, count) => total + Number(count), 0);
   const visible = sum(visibleCounts);
-  const concealed = sum(concealedCounts);
+  const trailing = sum(rows.map(row => row.trailingHidden).filter(hasPixelCount));
+  const concealed = sum(concealedCounts) + trailing;
   const visibleLabel = visibleCounts.length ? visible : "Pending";
-  const concealedLabel = concealedCounts.length ? concealed : "Pending";
-  const physical = visibleCounts.length || concealedCounts.length ? visible + concealed : "Pending";
+  const concealedLabel = concealedCounts.length || trailing ? concealed : "Pending";
+  const physical = visibleCounts.length || concealedCounts.length || trailing ? visible + concealed : "Pending";
   const incomplete = panel === "P2" || visibleCounts.length !== rows.length ||
-    concealedCounts.length !== rows.length * 2;
+    concealedCounts.length !== rows.length || rows.some(row => row.beforePending);
   return "Visible: " + visibleLabel + " · Concealed: " + concealedLabel +
-    " · Physical: " + physical + (incomplete && physical !== "Pending" ? " recorded so far" : "");
+    " · Physical: " + physical + (incomplete && physical !== "Pending" ? " recorded so far" : "") +
+    (trailing ? " · Includes " + trailing + " carried over after older worksheet rows" : "");
 }
 
 function totals() {
   let visible = 0, concealed = 0, injections = 0;
   state.rows.forEach(row => {
     visible += +row.visible || 0;
-    concealed += (+row.before || 0) + (+row.after || 0);
+    concealed += (+row.before || 0) + (+row.trailingHidden || 0);
     injections += row.inject ? 1 : 0;
   });
   $("totals").textContent = state.rows.length + " columns · " + visible + " visible · " +
@@ -84,6 +144,11 @@ function totals() {
   for (const [panel, entries] of pixelGroups()) {
     const summary = $("pixel-summary-" + (panel || "unassigned"));
     if (summary) summary.textContent = panelSummary(entries, panel);
+    pixelAddresses(entries).forEach(([start, end], i) => {
+      const index = entries[i].index;
+      $("pixel-start-" + index).textContent = start === "" ? "—" : start;
+      $("pixel-end-" + index).textContent = end === "" ? "—" : end;
+    });
   }
 }
 
@@ -110,6 +175,11 @@ function pixelRow(row, index) {
       row[key] = type === "checkbox" ? input.checked
         : type === "number" && input.value !== "" ? Math.max(0, Math.floor(+input.value || 0))
         : input.value;
+      if (key === "before") {
+        delete row.beforePending;
+        input.removeAttribute("aria-describedby");
+        cell.querySelector(".muted")?.remove();
+      }
       save();
       if (key === "panel" || key === "column") {
         render();
@@ -119,13 +189,29 @@ function pixelRow(row, index) {
       }
     };
     cell.append(input);
+    if (key === "before" && row.beforePending) {
+      const pending = document.createElement("small");
+      pending.id = "pixel-hidden-pending-" + index;
+      pending.className = "muted";
+      pending.textContent = "Partial count";
+      input.setAttribute("aria-describedby", pending.id);
+      cell.append(pending);
+    }
     tr.append(cell);
   }
 
   field("panel", "select", P);
   field("column", "number");
   field("direction", "select", ["Down", "Up"]);
-  ["visible", "before", "after", "lowest"].forEach(key => field(key, "number"));
+  field("visible", "number");
+  field("before", "number");
+  for (const position of ["start", "end"]) {
+    const address = document.createElement("td");
+    address.className = "pixel-address";
+    address.id = "pixel-" + position + "-" + index;
+    tr.append(address);
+  }
+  field("lowest", "number");
   field("inject", "checkbox");
   const cell = document.createElement("td");
   const remove = document.createElement("button");
@@ -149,7 +235,7 @@ function render() {
     headingRow.className = "pixel-group-heading";
     const heading = document.createElement("th");
     heading.scope = "rowgroup";
-    heading.colSpan = 9;
+    heading.colSpan = 10;
     const panelName = panel ? "Panel " + panel.slice(1) : "Unassigned panel";
     heading.textContent = panelName + (panel === "P2" ? " — Partial" : "");
     const summary = document.createElement("span");
@@ -161,16 +247,34 @@ function render() {
     if (!entries.length) {
       const row = document.createElement("tr");
       const empty = document.createElement("td");
-      empty.colSpan = 9;
+      empty.colSpan = 10;
       empty.textContent = "No counts recorded";
       row.append(empty);
       group.append(row);
     }
-    entries.sort((a, b) => Number(a.row.column) - Number(b.row.column));
     entries.forEach(({ row, index }) => group.append(pixelRow(row, index)));
     table.append(group);
   }
   totals();
 }
 
-function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('add').onclick=()=>{let prev=state.rows.at(-1);state.rows.push({panel:prev?.panel||'P1',column:prev?prev.column+1:1,direction:prev?.direction==='Down'?'Up':'Down',visible:0,before:0,after:0,lowest:0,inject:false});save();render()};$('export').onclick=()=>{save();download('facade-project-state.json',JSON.stringify(state,null,2),'application/json')};$('csv').onclick=()=>download('facade-pixels.csv','panel,column,direction,visible,hidden_before,hidden_after,lowest_row,injection_after\n'+state.rows.map(r=>[r.panel,r.column,r.direction,r.visible,r.before,r.after,r.lowest,r.inject].join(',')).join('\n'),'text/csv');$('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.rows)||!s.checks||typeof s.notes!=='string')throw Error();state=s;init();save()}catch(e){alert('Invalid project JSON')}};function init(){$('notes').value=state.notes;$('checks').replaceChildren();tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=!!state.checks[i];c.onchange=()=>{state.checks[i]=c.checked;save()};l.append(c,document.createTextNode(t));$('checks').append(l)});render()}$('notes').oninput=save;$('load-recorded').onclick=loadMissingRecordedRows;function load(){let w=Math.max(0,+$('count').value)*Math.max(0,+$('watts').value);$('load').textContent=w.toFixed(1)+' W / '+(w/12).toFixed(2)+' A'}$('count').oninput=$('watts').oninput=load;init();load();
+function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('add').onclick=()=>{let prev=state.rows.at(-1);const row={panel:prev?.panel||'P1',column:prev?Number(prev.column)+1:1,direction:prev?.direction==='Down'?'Up':'Down',visible:0,before:0,lowest:0,inject:false};carryHiddenBefore(row);state.rows.push(row);save();render()};$('export').onclick=()=>{save();download('facade-project-state.json',JSON.stringify(state,null,2),'application/json')};$('csv').onclick = () => {
+  const addresses = new Map();
+  for (const entries of pixelGroups().values()) {
+    pixelAddresses(entries).forEach((range, i) => addresses.set(entries[i].index, range));
+  }
+  const columns = ["panel", "column", "direction", "visible", "hidden_before", "start", "end", "lowest_row", "injection_after"];
+  const hasTrailing = state.rows.some(row => Number(row.trailingHidden) > 0);
+  const hasPartial = state.rows.some(row => row.beforePending);
+  if (hasTrailing) columns.push("legacy_trailing_hidden");
+  if (hasPartial) columns.push("hidden_before_partial");
+  const rows = state.rows.map((row, index) => {
+    const values = [row.panel, row.column, row.direction, row.visible, row.before,
+      ...addresses.get(index), row.lowest, row.inject];
+    if (hasTrailing) values.push(row.trailingHidden || "");
+    if (hasPartial) values.push(row.beforePending ? "true" : "");
+    return values.join(",");
+  });
+  download("facade-pixels.csv", [columns.join(","), ...rows].join("\n"), "text/csv");
+};
+$('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.rows)||!s.checks||typeof s.notes!=='string')throw Error();migratePixelRows(s.rows);state=s;init();save()}catch(e){alert('Invalid project JSON')}};function init(){$('notes').value=state.notes;$('checks').replaceChildren();tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=!!state.checks[i];c.onchange=()=>{state.checks[i]=c.checked;save()};l.append(c,document.createTextNode(t));$('checks').append(l)});render()}$('notes').oninput=save;$('load-recorded').onclick=loadMissingRecordedRows;function load(){let w=Math.max(0,+$('count').value)*Math.max(0,+$('watts').value);$('load').textContent=w.toFixed(1)+' W / '+(w/12).toFixed(2)+' A'}$('count').oninput=$('watts').oninput=load;init();load();
