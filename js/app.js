@@ -125,6 +125,16 @@ function addMissingProvisionalRows(onlyPanel) {
   state.panelFourRowsAdded = true;
 }
 
+function migrateProvisionalRows() {
+  if (!state.provisionalRowsAdded) {
+    addMissingProvisionalRows();
+  } else {
+    if (!state.panelFourRowsAdded) addMissingProvisionalRows("P4");
+    if (!state.panelFiveRowsAdded) addMissingProvisionalRows("P5");
+  }
+  state.panelFiveRowsAdded = true;
+}
+
 function pixelGroups() {
   const groups = new Map(P.map(panel => [panel, []]));
   state.rows.forEach((row, index) => {
@@ -312,8 +322,8 @@ function download(name,data,type){let a=document.createElement('a');a.href=URL.c
   });
   download("facade-pixels.csv", [columns.join(","), ...rows].join("\n"), "text/csv");
 };
-$('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.rows)||!s.checks||typeof s.notes!=='string')throw Error();migratePixelRows(s.rows);state=s;if(!state.panelFourRowsAdded)addMissingProvisionalRows(state.provisionalRowsAdded ? "P4" : undefined);init();save()}catch(e){alert('Invalid project JSON')}};function init(){$('notes').value=state.notes;$('checks').replaceChildren();tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=!!state.checks[i];c.onchange=()=>{state.checks[i]=c.checked;save()};l.append(c,document.createTextNode(t));$('checks').append(l)});render()}$('notes').oninput=save;$('load-recorded').onclick=loadMissingRecordedRows;function load(){let w=Math.max(0,+$('count').value)*Math.max(0,+$('watts').value);$('load').textContent=w.toFixed(1)+' W / '+(w/12).toFixed(2)+' A'}$('count').oninput=$('watts').oninput=load;const needsProvisionalRows = !state.panelFourRowsAdded;
-if (needsProvisionalRows) addMissingProvisionalRows(state.provisionalRowsAdded ? "P4" : undefined);
+$('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.rows)||!s.checks||typeof s.notes!=='string')throw Error();migratePixelRows(s.rows);state=s;if(!state.panelFiveRowsAdded)migrateProvisionalRows();init();save()}catch(e){alert('Invalid project JSON')}};function init(){$('notes').value=state.notes;$('checks').replaceChildren();tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=!!state.checks[i];c.onchange=()=>{state.checks[i]=c.checked;save()};l.append(c,document.createTextNode(t));$('checks').append(l)});render()}$('notes').oninput=save;$('load-recorded').onclick=loadMissingRecordedRows;function load(){let w=Math.max(0,+$('count').value)*Math.max(0,+$('watts').value);$('load').textContent=w.toFixed(1)+' W / '+(w/12).toFixed(2)+' A'}$('count').oninput=$('watts').oninput=load;const needsProvisionalRows = !state.panelFiveRowsAdded;
+if (needsProvisionalRows) migrateProvisionalRows();
 init();
 if (needsProvisionalRows) save();
 load();
