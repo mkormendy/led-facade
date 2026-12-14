@@ -1,0 +1,136 @@
+<svg viewBox="0 0 940 620" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .bg { fill:#1f1f22; }
+    .title { font:700 22px Arial, sans-serif; fill:#f3f3f3; }
+    .sub { font:500 13px Arial, sans-serif; fill:#c9c9c9; }
+    .section { font:700 17px Arial, sans-serif; fill:#f3f3f3; }
+    .count { font:700 14px Arial, sans-serif; fill:#ffffff; text-anchor:middle; }
+    .colnum { font:500 12px Arial, sans-serif; fill:#dcdcdc; text-anchor:middle; }
+    .legend { font:500 12px Arial, sans-serif; fill:#d7d7d7; }
+    .small { font:500 11px Arial, sans-serif; fill:#c9c9c9; }
+    .rail { fill:#9a9a9a; }
+    .sep { stroke:#707070; stroke-width:2; stroke-dasharray:8 10; }
+    .vis { fill:#e1b233; }
+    .empty { fill:none; stroke:#5c6470; stroke-width:1; stroke-dasharray:4 4; }
+  </style>
+
+  <rect x="0" y="0" width="940" height="620" class="bg"/>
+
+  <text x="24" y="34" class="title">Panel 3 — projected pixel matrix</text>
+  <text x="24" y="56" class="sub">Projected from measured heights: left return 110", front rises from 110" to 117" across 6 holes, right return 117".</text>
+
+  <circle cx="30" cy="82" r="7" class="vis"/>
+  <text x="44" y="86" class="legend">Projected visible LED</text>
+  <rect x="190" y="75" width="14" height="14" class="empty"/>
+  <text x="212" y="86" class="legend">Empty grid position</text>
+  <rect x="325" y="76" width="30" height="12" rx="6" class="rail"/>
+  <text x="364" y="86" class="legend">PVC rail</text>
+
+  <text x="24" y="114" class="sub">Vertical columns: 13   ·   Projected visible LEDs: 363   ·   Wire start: top left   ·   Serpentine: downward first</text>
+
+  <text x="120" y="148" class="section">Left return</text>
+  <text x="420" y="148" class="section">Front face</text>
+  <text x="760" y="148" class="section">Right return</text>
+
+  <line x1="332" y1="160" x2="332" y2="540" class="sep"/>
+  <line x1="720" y1="160" x2="720" y2="540" class="sep"/>
+
+  <rect x="20" y="520" width="890" height="22" rx="9" class="rail"/>
+
+  <!-- columns -->
+  <!-- Layout: x start 58, spacing 64, bottom 500, step 12 -->
+
+  <!-- Col 1 -->
+  <text x="58" y="180" class="count">27</text>
+  <text x="58" y="566" class="colnum">1</text>
+  <g>
+    <circle cx="58" cy="500" r="7" class="vis"/><circle cx="58" cy="488" r="7" class="vis"/><circle cx="58" cy="476" r="7" class="vis"/><circle cx="58" cy="464" r="7" class="vis"/><circle cx="58" cy="452" r="7" class="vis"/><circle cx="58" cy="440" r="7" class="vis"/><circle cx="58" cy="428" r="7" class="vis"/><circle cx="58" cy="416" r="7" class="vis"/><circle cx="58" cy="404" r="7" class="vis"/><circle cx="58" cy="392" r="7" class="vis"/><circle cx="58" cy="380" r="7" class="vis"/><circle cx="58" cy="368" r="7" class="vis"/><circle cx="58" cy="356" r="7" class="vis"/><circle cx="58" cy="344" r="7" class="vis"/><circle cx="58" cy="332" r="7" class="vis"/><circle cx="58" cy="320" r="7" class="vis"/><circle cx="58" cy="308" r="7" class="vis"/><circle cx="58" cy="296" r="7" class="vis"/><circle cx="58" cy="284" r="7" class="vis"/><circle cx="58" cy="272" r="7" class="vis"/><circle cx="58" cy="260" r="7" class="vis"/><circle cx="58" cy="248" r="7" class="vis"/><circle cx="58" cy="236" r="7" class="vis"/><circle cx="58" cy="224" r="7" class="vis"/><circle cx="58" cy="212" r="7" class="vis"/><circle cx="58" cy="200" r="7" class="vis"/><circle cx="58" cy="188" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 2 -->
+  <text x="122" y="180" class="count">27</text>
+  <text x="122" y="566" class="colnum">2</text>
+  <g>
+    <circle cx="122" cy="500" r="7" class="vis"/><circle cx="122" cy="488" r="7" class="vis"/><circle cx="122" cy="476" r="7" class="vis"/><circle cx="122" cy="464" r="7" class="vis"/><circle cx="122" cy="452" r="7" class="vis"/><circle cx="122" cy="440" r="7" class="vis"/><circle cx="122" cy="428" r="7" class="vis"/><circle cx="122" cy="416" r="7" class="vis"/><circle cx="122" cy="404" r="7" class="vis"/><circle cx="122" cy="392" r="7" class="vis"/><circle cx="122" cy="380" r="7" class="vis"/><circle cx="122" cy="368" r="7" class="vis"/><circle cx="122" cy="356" r="7" class="vis"/><circle cx="122" cy="344" r="7" class="vis"/><circle cx="122" cy="332" r="7" class="vis"/><circle cx="122" cy="320" r="7" class="vis"/><circle cx="122" cy="308" r="7" class="vis"/><circle cx="122" cy="296" r="7" class="vis"/><circle cx="122" cy="284" r="7" class="vis"/><circle cx="122" cy="272" r="7" class="vis"/><circle cx="122" cy="260" r="7" class="vis"/><circle cx="122" cy="248" r="7" class="vis"/><circle cx="122" cy="236" r="7" class="vis"/><circle cx="122" cy="224" r="7" class="vis"/><circle cx="122" cy="212" r="7" class="vis"/><circle cx="122" cy="200" r="7" class="vis"/><circle cx="122" cy="188" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 3 -->
+  <text x="186" y="180" class="count">27</text>
+  <text x="186" y="566" class="colnum">3</text>
+  <g>
+    <circle cx="186" cy="500" r="7" class="vis"/><circle cx="186" cy="488" r="7" class="vis"/><circle cx="186" cy="476" r="7" class="vis"/><circle cx="186" cy="464" r="7" class="vis"/><circle cx="186" cy="452" r="7" class="vis"/><circle cx="186" cy="440" r="7" class="vis"/><circle cx="186" cy="428" r="7" class="vis"/><circle cx="186" cy="416" r="7" class="vis"/><circle cx="186" cy="404" r="7" class="vis"/><circle cx="186" cy="392" r="7" class="vis"/><circle cx="186" cy="380" r="7" class="vis"/><circle cx="186" cy="368" r="7" class="vis"/><circle cx="186" cy="356" r="7" class="vis"/><circle cx="186" cy="344" r="7" class="vis"/><circle cx="186" cy="332" r="7" class="vis"/><circle cx="186" cy="320" r="7" class="vis"/><circle cx="186" cy="308" r="7" class="vis"/><circle cx="186" cy="296" r="7" class="vis"/><circle cx="186" cy="284" r="7" class="vis"/><circle cx="186" cy="272" r="7" class="vis"/><circle cx="186" cy="260" r="7" class="vis"/><circle cx="186" cy="248" r="7" class="vis"/><circle cx="186" cy="236" r="7" class="vis"/><circle cx="186" cy="224" r="7" class="vis"/><circle cx="186" cy="212" r="7" class="vis"/><circle cx="186" cy="200" r="7" class="vis"/><circle cx="186" cy="188" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 4 -->
+  <text x="250" y="180" class="count">27</text>
+  <text x="250" y="566" class="colnum">4</text>
+  <g>
+    <circle cx="250" cy="500" r="7" class="vis"/><circle cx="250" cy="488" r="7" class="vis"/><circle cx="250" cy="476" r="7" class="vis"/><circle cx="250" cy="464" r="7" class="vis"/><circle cx="250" cy="452" r="7" class="vis"/><circle cx="250" cy="440" r="7" class="vis"/><circle cx="250" cy="428" r="7" class="vis"/><circle cx="250" cy="416" r="7" class="vis"/><circle cx="250" cy="404" r="7" class="vis"/><circle cx="250" cy="392" r="7" class="vis"/><circle cx="250" cy="380" r="7" class="vis"/><circle cx="250" cy="368" r="7" class="vis"/><circle cx="250" cy="356" r="7" class="vis"/><circle cx="250" cy="344" r="7" class="vis"/><circle cx="250" cy="332" r="7" class="vis"/><circle cx="250" cy="320" r="7" class="vis"/><circle cx="250" cy="308" r="7" class="vis"/><circle cx="250" cy="296" r="7" class="vis"/><circle cx="250" cy="284" r="7" class="vis"/><circle cx="250" cy="272" r="7" class="vis"/><circle cx="250" cy="260" r="7" class="vis"/><circle cx="250" cy="248" r="7" class="vis"/><circle cx="250" cy="236" r="7" class="vis"/><circle cx="250" cy="224" r="7" class="vis"/><circle cx="250" cy="212" r="7" class="vis"/><circle cx="250" cy="200" r="7" class="vis"/><circle cx="250" cy="188" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 5 -->
+  <text x="314" y="180" class="count">27</text>
+  <text x="314" y="566" class="colnum">5</text>
+  <g>
+    <circle cx="314" cy="500" r="7" class="vis"/><circle cx="314" cy="488" r="7" class="vis"/><circle cx="314" cy="476" r="7" class="vis"/><circle cx="314" cy="464" r="7" class="vis"/><circle cx="314" cy="452" r="7" class="vis"/><circle cx="314" cy="440" r="7" class="vis"/><circle cx="314" cy="428" r="7" class="vis"/><circle cx="314" cy="416" r="7" class="vis"/><circle cx="314" cy="404" r="7" class="vis"/><circle cx="314" cy="392" r="7" class="vis"/><circle cx="314" cy="380" r="7" class="vis"/><circle cx="314" cy="368" r="7" class="vis"/><circle cx="314" cy="356" r="7" class="vis"/><circle cx="314" cy="344" r="7" class="vis"/><circle cx="314" cy="332" r="7" class="vis"/><circle cx="314" cy="320" r="7" class="vis"/><circle cx="314" cy="308" r="7" class="vis"/><circle cx="314" cy="296" r="7" class="vis"/><circle cx="314" cy="284" r="7" class="vis"/><circle cx="314" cy="272" r="7" class="vis"/><circle cx="314" cy="260" r="7" class="vis"/><circle cx="314" cy="248" r="7" class="vis"/><circle cx="314" cy="236" r="7" class="vis"/><circle cx="314" cy="224" r="7" class="vis"/><circle cx="314" cy="212" r="7" class="vis"/><circle cx="314" cy="200" r="7" class="vis"/><circle cx="314" cy="188" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 6 -->
+  <text x="378" y="180" class="count">27</text>
+  <text x="378" y="566" class="colnum">6</text>
+  <g>
+    <circle cx="378" cy="500" r="7" class="vis"/><circle cx="378" cy="488" r="7" class="vis"/><circle cx="378" cy="476" r="7" class="vis"/><circle cx="378" cy="464" r="7" class="vis"/><circle cx="378" cy="452" r="7" class="vis"/><circle cx="378" cy="440" r="7" class="vis"/><circle cx="378" cy="428" r="7" class="vis"/><circle cx="378" cy="416" r="7" class="vis"/><circle cx="378" cy="404" r="7" class="vis"/><circle cx="378" cy="392" r="7" class="vis"/><circle cx="378" cy="380" r="7" class="vis"/><circle cx="378" cy="368" r="7" class="vis"/><circle cx="378" cy="356" r="7" class="vis"/><circle cx="378" cy="344" r="7" class="vis"/><circle cx="378" cy="332" r="7" class="vis"/><circle cx="378" cy="320" r="7" class="vis"/><circle cx="378" cy="308" r="7" class="vis"/><circle cx="378" cy="296" r="7" class="vis"/><circle cx="378" cy="284" r="7" class="vis"/><circle cx="378" cy="272" r="7" class="vis"/><circle cx="378" cy="260" r="7" class="vis"/><circle cx="378" cy="248" r="7" class="vis"/><circle cx="378" cy="236" r="7" class="vis"/><circle cx="378" cy="224" r="7" class="vis"/><circle cx="378" cy="212" r="7" class="vis"/><circle cx="378" cy="200" r="7" class="vis"/><circle cx="378" cy="188" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 7 -->
+  <text x="442" y="168" class="count">28</text>
+  <text x="442" y="566" class="colnum">7</text>
+  <g>
+    <circle cx="442" cy="500" r="7" class="vis"/><circle cx="442" cy="488" r="7" class="vis"/><circle cx="442" cy="476" r="7" class="vis"/><circle cx="442" cy="464" r="7" class="vis"/><circle cx="442" cy="452" r="7" class="vis"/><circle cx="442" cy="440" r="7" class="vis"/><circle cx="442" cy="428" r="7" class="vis"/><circle cx="442" cy="416" r="7" class="vis"/><circle cx="442" cy="404" r="7" class="vis"/><circle cx="442" cy="392" r="7" class="vis"/><circle cx="442" cy="380" r="7" class="vis"/><circle cx="442" cy="368" r="7" class="vis"/><circle cx="442" cy="356" r="7" class="vis"/><circle cx="442" cy="344" r="7" class="vis"/><circle cx="442" cy="332" r="7" class="vis"/><circle cx="442" cy="320" r="7" class="vis"/><circle cx="442" cy="308" r="7" class="vis"/><circle cx="442" cy="296" r="7" class="vis"/><circle cx="442" cy="284" r="7" class="vis"/><circle cx="442" cy="272" r="7" class="vis"/><circle cx="442" cy="260" r="7" class="vis"/><circle cx="442" cy="248" r="7" class="vis"/><circle cx="442" cy="236" r="7" class="vis"/><circle cx="442" cy="224" r="7" class="vis"/><circle cx="442" cy="212" r="7" class="vis"/><circle cx="442" cy="200" r="7" class="vis"/><circle cx="442" cy="188" r="7" class="vis"/><circle cx="442" cy="176" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 8 -->
+  <text x="506" y="168" class="count">28</text>
+  <text x="506" y="566" class="colnum">8</text>
+  <g>
+    <circle cx="506" cy="500" r="7" class="vis"/><circle cx="506" cy="488" r="7" class="vis"/><circle cx="506" cy="476" r="7" class="vis"/><circle cx="506" cy="464" r="7" class="vis"/><circle cx="506" cy="452" r="7" class="vis"/><circle cx="506" cy="440" r="7" class="vis"/><circle cx="506" cy="428" r="7" class="vis"/><circle cx="506" cy="416" r="7" class="vis"/><circle cx="506" cy="404" r="7" class="vis"/><circle cx="506" cy="392" r="7" class="vis"/><circle cx="506" cy="380" r="7" class="vis"/><circle cx="506" cy="368" r="7" class="vis"/><circle cx="506" cy="356" r="7" class="vis"/><circle cx="506" cy="344" r="7" class="vis"/><circle cx="506" cy="332" r="7" class="vis"/><circle cx="506" cy="320" r="7" class="vis"/><circle cx="506" cy="308" r="7" class="vis"/><circle cx="506" cy="296" r="7" class="vis"/><circle cx="506" cy="284" r="7" class="vis"/><circle cx="506" cy="272" r="7" class="vis"/><circle cx="506" cy="260" r="7" class="vis"/><circle cx="506" cy="248" r="7" class="vis"/><circle cx="506" cy="236" r="7" class="vis"/><circle cx="506" cy="224" r="7" class="vis"/><circle cx="506" cy="212" r="7" class="vis"/><circle cx="506" cy="200" r="7" class="vis"/><circle cx="506" cy="188" r="7" class="vis"/><circle cx="506" cy="176" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 9 -->
+  <text x="570" y="156" class="count">29</text>
+  <text x="570" y="566" class="colnum">9</text>
+  <g>
+    <circle cx="570" cy="500" r="7" class="vis"/><circle cx="570" cy="488" r="7" class="vis"/><circle cx="570" cy="476" r="7" class="vis"/><circle cx="570" cy="464" r="7" class="vis"/><circle cx="570" cy="452" r="7" class="vis"/><circle cx="570" cy="440" r="7" class="vis"/><circle cx="570" cy="428" r="7" class="vis"/><circle cx="570" cy="416" r="7" class="vis"/><circle cx="570" cy="404" r="7" class="vis"/><circle cx="570" cy="392" r="7" class="vis"/><circle cx="570" cy="380" r="7" class="vis"/><circle cx="570" cy="368" r="7" class="vis"/><circle cx="570" cy="356" r="7" class="vis"/><circle cx="570" cy="344" r="7" class="vis"/><circle cx="570" cy="332" r="7" class="vis"/><circle cx="570" cy="320" r="7" class="vis"/><circle cx="570" cy="308" r="7" class="vis"/><circle cx="570" cy="296" r="7" class="vis"/><circle cx="570" cy="284" r="7" class="vis"/><circle cx="570" cy="272" r="7" class="vis"/><circle cx="570" cy="260" r="7" class="vis"/><circle cx="570" cy="248" r="7" class="vis"/><circle cx="570" cy="236" r="7" class="vis"/><circle cx="570" cy="224" r="7" class="vis"/><circle cx="570" cy="212" r="7" class="vis"/><circle cx="570" cy="200" r="7" class="vis"/><circle cx="570" cy="188" r="7" class="vis"/><circle cx="570" cy="176" r="7" class="vis"/><circle cx="570" cy="164" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 10 -->
+  <text x="634" y="156" class="count">29</text>
+  <text x="634" y="566" class="colnum">10</text>
+  <g>
+    <circle cx="634" cy="500" r="7" class="vis"/><circle cx="634" cy="488" r="7" class="vis"/><circle cx="634" cy="476" r="7" class="vis"/><circle cx="634" cy="464" r="7" class="vis"/><circle cx="634" cy="452" r="7" class="vis"/><circle cx="634" cy="440" r="7" class="vis"/><circle cx="634" cy="428" r="7" class="vis"/><circle cx="634" cy="416" r="7" class="vis"/><circle cx="634" cy="404" r="7" class="vis"/><circle cx="634" cy="392" r="7" class="vis"/><circle cx="634" cy="380" r="7" class="vis"/><circle cx="634" cy="368" r="7" class="vis"/><circle cx="634" cy="356" r="7" class="vis"/><circle cx="634" cy="344" r="7" class="vis"/><circle cx="634" cy="332" r="7" class="vis"/><circle cx="634" cy="320" r="7" class="vis"/><circle cx="634" cy="308" r="7" class="vis"/><circle cx="634" cy="296" r="7" class="vis"/><circle cx="634" cy="284" r="7" class="vis"/><circle cx="634" cy="272" r="7" class="vis"/><circle cx="634" cy="260" r="7" class="vis"/><circle cx="634" cy="248" r="7" class="vis"/><circle cx="634" cy="236" r="7" class="vis"/><circle cx="634" cy="224" r="7" class="vis"/><circle cx="634" cy="212" r="7" class="vis"/><circle cx="634" cy="200" r="7" class="vis"/><circle cx="634" cy="188" r="7" class="vis"/><circle cx="634" cy="176" r="7" class="vis"/><circle cx="634" cy="164" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 11 -->
+  <text x="698" y="156" class="count">29</text>
+  <text x="698" y="566" class="colnum">11</text>
+  <g>
+    <circle cx="698" cy="500" r="7" class="vis"/><circle cx="698" cy="488" r="7" class="vis"/><circle cx="698" cy="476" r="7" class="vis"/><circle cx="698" cy="464" r="7" class="vis"/><circle cx="698" cy="452" r="7" class="vis"/><circle cx="698" cy="440" r="7" class="vis"/><circle cx="698" cy="428" r="7" class="vis"/><circle cx="698" cy="416" r="7" class="vis"/><circle cx="698" cy="404" r="7" class="vis"/><circle cx="698" cy="392" r="7" class="vis"/><circle cx="698" cy="380" r="7" class="vis"/><circle cx="698" cy="368" r="7" class="vis"/><circle cx="698" cy="356" r="7" class="vis"/><circle cx="698" cy="344" r="7" class="vis"/><circle cx="698" cy="332" r="7" class="vis"/><circle cx="698" cy="320" r="7" class="vis"/><circle cx="698" cy="308" r="7" class="vis"/><circle cx="698" cy="296" r="7" class="vis"/><circle cx="698" cy="284" r="7" class="vis"/><circle cx="698" cy="272" r="7" class="vis"/><circle cx="698" cy="260" r="7" class="vis"/><circle cx="698" cy="248" r="7" class="vis"/><circle cx="698" cy="236" r="7" class="vis"/><circle cx="698" cy="224" r="7" class="vis"/><circle cx="698" cy="212" r="7" class="vis"/><circle cx="698" cy="200" r="7" class="vis"/><circle cx="698" cy="188" r="7" class="vis"/><circle cx="698" cy="176" r="7" class="vis"/><circle cx="698" cy="164" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 12 -->
+  <text x="782" y="156" class="count">29</text>
+  <text x="782" y="566" class="colnum">12</text>
+  <g>
+    <circle cx="782" cy="500" r="7" class="vis"/><circle cx="782" cy="488" r="7" class="vis"/><circle cx="782" cy="476" r="7" class="vis"/><circle cx="782" cy="464" r="7" class="vis"/><circle cx="782" cy="452" r="7" class="vis"/><circle cx="782" cy="440" r="7" class="vis"/><circle cx="782" cy="428" r="7" class="vis"/><circle cx="782" cy="416" r="7" class="vis"/><circle cx="782" cy="404" r="7" class="vis"/><circle cx="782" cy="392" r="7" class="vis"/><circle cx="782" cy="380" r="7" class="vis"/><circle cx="782" cy="368" r="7" class="vis"/><circle cx="782" cy="356" r="7" class="vis"/><circle cx="782" cy="344" r="7" class="vis"/><circle cx="782" cy="332" r="7" class="vis"/><circle cx="782" cy="320" r="7" class="vis"/><circle cx="782" cy="308" r="7" class="vis"/><circle cx="782" cy="296" r="7" class="vis"/><circle cx="782" cy="284" r="7" class="vis"/><circle cx="782" cy="272" r="7" class="vis"/><circle cx="782" cy="260" r="7" class="vis"/><circle cx="782" cy="248" r="7" class="vis"/><circle cx="782" cy="236" r="7" class="vis"/><circle cx="782" cy="224" r="7" class="vis"/><circle cx="782" cy="212" r="7" class="vis"/><circle cx="782" cy="200" r="7" class="vis"/><circle cx="782" cy="188" r="7" class="vis"/><circle cx="782" cy="176" r="7" class="vis"/><circle cx="782" cy="164" r="7" class="vis"/>
+  </g>
+
+  <!-- Col 13 -->
+  <text x="846" y="156" class="count">29</text>
+  <text x="846" y="566" class="colnum">13</text>
+  <g>
+    <circle cx="846" cy="500" r="7" class="vis"/><circle cx="846" cy="488" r="7" class="vis"/><circle cx="846" cy="476" r="7" class="vis"/><circle cx="846" cy="464" r="7" class="vis"/><circle cx="846" cy="452" r="7" class="vis"/><circle cx="846" cy="440" r="7" class="vis"/><circle cx="846" cy="428" r="7" class="vis"/><circle cx="846" cy="416" r="7" class="vis"/><circle cx="846" cy="404" r="7" class="vis"/><circle cx="846" cy="392" r="7" class="vis"/><circle cx="846" cy="380" r="7" class="vis"/><circle cx="846" cy="368" r="7" class="vis"/><circle cx="846" cy="356" r="7" class="vis"/><circle cx="846" cy="344" r="7" class="vis"/><circle cx="846" cy="332" r="7" class="vis"/><circle cx="846" cy="320" r="7" class="vis"/><circle cx="846" cy="308" r="7" class="vis"/><circle cx="846" cy="296" r="7" class="vis"/><circle cx="846" cy="284" r="7" class="vis"/><circle cx="846" cy="272" r="7" class="vis"/><circle cx="846" cy="260" r="7" class="vis"/><circle cx="846" cy="248" r="7" class="vis"/><circle cx="846" cy="236" r="7" class="vis"/><circle cx="846" cy="224" r="7" class="vis"/><circle cx="846" cy="212" r="7" class="vis"/><circle cx="846" cy="200" r="7" class="vis"/><circle cx="846" cy="188" r="7" class="vis"/><circle cx="846" cy="176" r="7" class="vis"/><circle cx="846" cy="164" r="7" class="vis"/>
+  </g>
+
+  <text x="24" y="590" class="legend">Section totals: Left return 135   ·   Front face 170   ·   Right return 58   ·   Visible total 363</text>
+  <text x="24" y="608" class="small">This is a projected diagram. Hidden turn pixels are not yet counted and will be added from actual stringing.</text>
+</svg>
