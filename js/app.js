@@ -101,6 +101,28 @@ function pixelAddresses(entries) {
   });
 }
 
+
+function addMissingProvisionalRows() {
+  const known = new Set(state.rows.map(row => row.panel + ":" + Number(row.column)));
+  for (const table of document.querySelectorAll("[data-provisional-panel]")) {
+    const panel = table.dataset.provisionalPanel;
+    for (const tr of table.querySelectorAll("tbody tr")) {
+      const [columnCell, , directionCell, visibleCell, beforeCell] = tr.cells;
+      const column = Number(columnCell.textContent);
+      if ((panel === "P2" && column <= 2) || known.has(panel + ":" + column)) continue;
+      const row = {
+        panel, column, direction: directionCell.textContent,
+        visible: Number(visibleCell.textContent), before: Number(beforeCell.textContent),
+        lowest: "", inject: false, projected: true,
+      };
+      carryHiddenBefore(row);
+      state.rows.push(row);
+      known.add(panel + ":" + column);
+    }
+  }
+  state.provisionalRowsAdded = true;
+}
+
 function pixelGroups() {
   const groups = new Map(P.map(panel => [panel, []]));
   state.rows.forEach((row, index) => {
@@ -124,10 +146,11 @@ function panelSummary(entries, panel) {
   const visibleLabel = visibleCounts.length ? visible : "Pending";
   const concealedLabel = concealedCounts.length || trailing ? concealed : "Pending";
   const physical = visibleCounts.length || concealedCounts.length || trailing ? visible + concealed : "Pending";
-  const incomplete = panel === "P2" || visibleCounts.length !== rows.length ||
+  const projected = rows.some(row => row.projected);
+  const incomplete = panel === "P2" || projected || visibleCounts.length !== rows.length ||
     concealedCounts.length !== rows.length || rows.some(row => row.beforePending);
   return "Visible: " + visibleLabel + " · Concealed: " + concealedLabel +
-    " · Physical: " + physical + (incomplete && physical !== "Pending" ? " recorded so far" : "") +
+    " · Physical: " + physical + (incomplete && physical !== "Pending" ? (projected ? " estimated from rows" : " recorded so far") : "") +
     (trailing ? " · Includes " + trailing + " carried over after older worksheet rows" : "");
 }
 
@@ -139,7 +162,7 @@ function totals() {
     injections += row.inject ? 1 : 0;
   });
   $("totals").textContent = state.rows.length + " columns · " + visible + " visible · " +
-    concealed + " recorded concealed · " + (visible + concealed) + " recorded physical · " +
+    concealed + " concealed · " + (visible + concealed) + " physical across worksheet rows · " +
     injections + " marked injection points (" + injections * 2 + " IDCs)";
   for (const [panel, entries] of pixelGroups()) {
     const summary = $("pixel-summary-" + (panel || "unassigned"));
@@ -189,6 +212,12 @@ function pixelRow(row, index) {
       }
     };
     cell.append(input);
+    if (key === "visible" && row.projected) {
+      const basis = document.createElement("small");
+      basis.className = "muted";
+      basis.textContent = "Projected";
+      cell.append(basis);
+    }
     if (key === "before" && row.beforePending) {
       const pending = document.createElement("small");
       pending.id = "pixel-hidden-pending-" + index;
@@ -237,7 +266,8 @@ function render() {
     heading.scope = "rowgroup";
     heading.colSpan = 10;
     const panelName = panel ? "Panel " + panel.slice(1) : "Unassigned panel";
-    heading.textContent = panelName + (panel === "P2" ? " — Partial" : "");
+    heading.textContent = panelName + (panel === "P2" ? " — Partial" : "") +
+      (entries.some(({ row }) => row.projected) ? " · Includes projections" : "");
     const summary = document.createElement("span");
     summary.id = "pixel-summary-" + (panel || "unassigned");
     summary.className = "pixel-group-summary";
@@ -266,15 +296,22 @@ function download(name,data,type){let a=document.createElement('a');a.href=URL.c
   const columns = ["panel", "column", "direction", "visible", "hidden_before", "start", "end", "lowest_row", "injection_after"];
   const hasTrailing = state.rows.some(row => Number(row.trailingHidden) > 0);
   const hasPartial = state.rows.some(row => row.beforePending);
+  const hasProjected = state.rows.some(row => row.projected);
   if (hasTrailing) columns.push("legacy_trailing_hidden");
   if (hasPartial) columns.push("hidden_before_partial");
+  if (hasProjected) columns.push("count_basis");
   const rows = state.rows.map((row, index) => {
     const values = [row.panel, row.column, row.direction, row.visible, row.before,
       ...addresses.get(index), row.lowest, row.inject];
     if (hasTrailing) values.push(row.trailingHidden || "");
     if (hasPartial) values.push(row.beforePending ? "true" : "");
+    if (hasProjected) values.push(row.projected ? "projected" : "recorded");
     return values.join(",");
   });
   download("facade-pixels.csv", [columns.join(","), ...rows].join("\n"), "text/csv");
 };
-$('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.rows)||!s.checks||typeof s.notes!=='string')throw Error();migratePixelRows(s.rows);state=s;init();save()}catch(e){alert('Invalid project JSON')}};function init(){$('notes').value=state.notes;$('checks').replaceChildren();tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=!!state.checks[i];c.onchange=()=>{state.checks[i]=c.checked;save()};l.append(c,document.createTextNode(t));$('checks').append(l)});render()}$('notes').oninput=save;$('load-recorded').onclick=loadMissingRecordedRows;function load(){let w=Math.max(0,+$('count').value)*Math.max(0,+$('watts').value);$('load').textContent=w.toFixed(1)+' W / '+(w/12).toFixed(2)+' A'}$('count').oninput=$('watts').oninput=load;init();load();
+$('import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!Array.isArray(s.rows)||!s.checks||typeof s.notes!=='string')throw Error();migratePixelRows(s.rows);state=s;if(!state.provisionalRowsAdded)addMissingProvisionalRows();init();save()}catch(e){alert('Invalid project JSON')}};function init(){$('notes').value=state.notes;$('checks').replaceChildren();tasks.forEach((t,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=!!state.checks[i];c.onchange=()=>{state.checks[i]=c.checked;save()};l.append(c,document.createTextNode(t));$('checks').append(l)});render()}$('notes').oninput=save;$('load-recorded').onclick=loadMissingRecordedRows;function load(){let w=Math.max(0,+$('count').value)*Math.max(0,+$('watts').value);$('load').textContent=w.toFixed(1)+' W / '+(w/12).toFixed(2)+' A'}$('count').oninput=$('watts').oninput=load;const needsProvisionalRows = !state.provisionalRowsAdded;
+if (needsProvisionalRows) addMissingProvisionalRows();
+init();
+if (needsProvisionalRows) save();
+load();
