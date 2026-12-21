@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 604" width="800" height="604" role="img" aria-label="Panel 3. Data enters at bottom right and runs from column 13 to 1. Power enters from the right at 12/13, taps at 6/7 and ends above column 1.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 604" width="800" height="604" role="img" aria-label="Panel 3. Data and ground enter from the right and descend to pixel 1 below column 13. Data starts there and runs from column 13 to 1. Power enters from the right at 12/13, taps at 6/7 and ends above column 1.">
 <rect width="800" height="604" rx="14" fill="#fbfaf6"/>
 <g font-family="Helvetica Neue,Arial,sans-serif">
 <text x="24" y="34" fill="#182e38" font-size="24" text-anchor="start" font-weight="700">Panel 3   /   Right-to-left power feed</text>
@@ -50,10 +50,10 @@
 <text x="73" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">1</text>
 <path d="M67 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M721 373V196h-54V373h-54V196h-54V373h-54V196h-54V373h-54V204h-54V373h-54V212h-54V373h-54V212h-54V373h-54V212" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M24 95H760V373H721" stroke="#006b78" fill="none" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M798 178H740V373H721" stroke="#006b78" fill="none" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M730 366l-9 7 9 7" stroke="#006b78" fill="none" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="721" cy="373" r="5" fill="#006b78"/>
-<path d="M751 155H769" stroke="#fbfaf6" stroke-width="12"/>
+<path d="M764 172l-10 6 10 6Z" fill="#006b78"/>
 <path d="M798 155H478L370 163L316 171H73" fill="none" stroke="#ac4318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="73" y="159" font-size="17" text-anchor="middle" font-weight="600" fill="#ac4318">End · 1</text>
 <path d="M739 147l-14 8 14 8Z M591 147l-14 8 14 8Z M206 163l-14 8 14 8Z" fill="#ac4318"/>
@@ -71,10 +71,10 @@
 <circle cx="694" cy="155" r="4.5" fill="#ac4318"/>
 <circle cx="694" cy="196" r="6" fill="#ac4318"/>
 <circle cx="694" cy="196" r="2.3" fill="#fbfaf6"/>
-<path d="M758 378V445H685" stroke="#006b78" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740 381L758 399V445H685" stroke="#006b78" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="678" y="451" fill="#006b78" font-size="15" text-anchor="end" font-weight="700">Pixel 1   •   Data in at bottom right</text>
 <path d="M25 466H775" stroke="#c4ccca" fill="none" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="452" fill="#182e38" font-size="14" text-anchor="start" font-weight="500">Data ends at top left</text>
-<text x="400" y="492" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">Power runs right to left along the top rail. Only data and GND run down to pixel 1.</text>
+<text x="400" y="492" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">Both cables enter from the right. Only data and GND run down to pixel 1.</text>
 <text x="400" y="518" font-size="14" text-anchor="middle" font-weight="600" fill="#59717e">Each section includes the concealed pixel at its right-hand tap, where present.</text>
 </g></g></svg>
