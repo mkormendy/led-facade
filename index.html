@@ -62,10 +62,10 @@
 <p><strong>Zero-based Panel 1 indices to keep dark:</strong> <code>[0, 29, 58, 87, 116, 145, 174, 175, 204, 234, 264, 294, 295, 326, 357, 358, 359, 390]</code>. These are local to Panel 1, with T1 at index 0. When building the full façade map, add Panel 1’s confirmed WLED start index to each local index. Keep all 421 physical addresses in the string order.</p>
 <p>At the supplier’s planning figure of 0.1 W per pixel, all 421 addresses correspond to 42.1 W or 3.51 A at 12 V if lit. The 403 visible pixels alone correspond to 40.3 W or 3.36 A. The top-rail injection plan uses the purchased 16/2 AWG trunk, with the interval to be checked against measured load and voltage drop.</p>
 <p><a href="https://chatgpt.com/share/6b1c7731-4638-83e8-bf2a-d71fb203756d#4f99f5f3-d360-46fa-b710-c76bde874dad">Corrected installed counts and concealed-pixel record</a></p>
-<h3 id="panel-1-injection">Panel 1 — One top-rail power tap</h3>
+<h3 id="panel-1-injection">Panel 1 — Both ends + tap 8 / 9</h3>
 <figure style="margin:1rem 0">
-  <a data-zoom-image href="images/history/110-panel-1-injection.svg"><img src="images/history/110-panel-1-injection.svg" alt="Panel 1 with a top-left feed and one power tap between columns 8 and 9. The two sections contain 235 and 186 physical pixels." loading="lazy"></a>
-  <figcaption>Power and data enter at the top left. The additional power feed sits between columns 8 and 9. Counting concealed T235 with the first section gives 235 physical pixels before the split and 186 after it. <a href="diagram-history.html#diagram-110">Open in Diagram History</a></figcaption>
+  <a data-zoom-image href="images/history/110-panel-1-injection.svg"><img src="images/history/110-panel-1-injection.svg" alt="Panel 1 with power at both ends and a tap between columns 8 and 9. The two sections contain 235 and 186 physical pixels." loading="lazy"></a>
+  <figcaption>Power and data enter at the top left. Additional +12 V and GND connections feed the turn between columns 8 and 9 and the top-right end at T421. Counting concealed T235 with the first section gives 235 physical pixels before the split and 186 after it. <a href="diagram-history.html#diagram-110">Open in Diagram History</a></figcaption>
 </figure>
 <h3>Panel 2 — Projected pixel matrix</h3>
 <p><strong>817 projected visible LEDs across 23 columns.</strong> The 39-pixel starting projection totals 78 on the two left-return columns, 574 across the 16 front columns, and 165 on the five right-return columns.</p>
@@ -225,5 +225,5 @@
 <p><b>Dec 14, Rev 24:</b> Added the Panel 5 projection and provisional worksheet rows.</p>
 <p><b>Dec 19, Rev 25:</b> Added the Panel 2 power injection plan and confirmed physical pixel count.</p>
 <p><b>Dec 20, Rev 26:</b> Added the Panel 1 power tap and physical pixel counts for both sections.</p>
-<p><b>Dec 20, Rev 27:</b> Added Panel 3 top-rail taps at 6/7 and 12/13 and documented reversed data flow.</p>
+<p><b>Dec 20, Rev 27:</b> Added Panel 3 top-rail taps at 6/7 and 12/13 and documented reversed data flow. Corrected Panel 1 to show the T421 end feed.</p>
 <label for="notes">Additional decisions / notes</label><textarea id="notes" placeholder="Record new measurements and decisions here…"></textarea><p class="muted">To update the master artifact, share your changes in chat along with the exported worksheet or latest HTML. The local wiki can be opened offline. Project notes are saved in this browser.</p></div></section></main></div><footer>Facade LED matrix · Rev 27 · Project wiki</footer><script src="js/app.js?rev=24"></script></body></html>
