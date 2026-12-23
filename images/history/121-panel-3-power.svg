@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 604" width="800" height="604" role="img" aria-label="Panel 3. Data and ground enter from the right and descend to pixel 1 below column 13. Data starts there and runs from column 13 to 1. Power enters from the right at 12/13, taps at 6/7 and ends above column 1.">
+<rect width="800" height="604" rx="14" fill="#fbfaf6"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="24" y="34" fill="#182e38" font-size="24" text-anchor="start" font-weight="700">Panel 3   /   Right-to-left power feed</text>
+<text x="759" y="32" fill="#59717e" font-size="12" text-anchor="end" font-weight="700">UNFOLDED  •  FRONT VIEW</text>
+<path d="M26 62h32" stroke="#ac4318" fill="none" stroke-width="4" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="67" fill="#ac4318" font-size="15" text-anchor="start" font-weight="600">Fused +12 V and GND</text>
+<path d="M280 62h36" stroke="#006b78" fill="none" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="326" y="67" fill="#006b78" font-size="15" text-anchor="start" font-weight="600">Data and GND</text>
+<path d="M520 62h36" stroke="#59717e" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="567" y="67" fill="#182e38" font-size="15" text-anchor="start" font-weight="500">Pixel string and data flow</text>
+<text x="400" y="96" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">388 physical pixels   ·   371 visible   ·   17 concealed</text>
+<text x="206" y="123" font-size="18" text-anchor="middle" font-weight="600" fill="#182e38">176 px</text>
+<path d="M46 139v-7H366v7" fill="none" stroke="#ac4318" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="532" y="123" font-size="18" text-anchor="middle" font-weight="600" fill="#182e38">181 px</text>
+<path d="M374 139v-7H690v7" fill="none" stroke="#ac4318" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="723" y="123" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">31 px</text>
+<path d="M698 139v-7H748v7" fill="none" stroke="#ac4318" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 60)">
+<rect x="46" y="179" width="270" height="254" fill="#e5edf0"/>
+<text x="181" y="424" font-size="14" text-anchor="middle" font-weight="600" fill="#182e38">Left return</text>
+<rect x="316" y="179" width="324" height="254" fill="#f0f3f2"/>
+<text x="478" y="424" font-size="14" text-anchor="middle" font-weight="600" fill="#182e38">Front face</text>
+<rect x="640" y="179" width="108" height="254" fill="#e5edf0"/>
+<text x="694" y="424" font-size="14" text-anchor="middle" font-weight="600" fill="#182e38">Right return</text>
+<text x="721" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">13</text>
+<path d="M715 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="667" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">12</text>
+<path d="M661 279l6 7 6 -7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="613" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">11</text>
+<path d="M607 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="559" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">10</text>
+<path d="M553 279l6 7 6 -7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="505" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">9</text>
+<path d="M499 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="451" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">8</text>
+<path d="M445 279l6 7 6 -7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="397" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">7</text>
+<path d="M391 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="343" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">6</text>
+<path d="M337 279l6 7 6 -7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="289" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">5</text>
+<path d="M283 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">4</text>
+<path d="M229 279l6 7 6 -7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">3</text>
+<path d="M175 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="127" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">2</text>
+<path d="M121 279l6 7 6 -7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="398" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">1</text>
+<path d="M67 293l6 -7 6 7" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M721 373V196h-54V373h-54V196h-54V373h-54V196h-54V373h-54V204h-54V373h-54V212h-54V373h-54V212h-54V373h-54V212" fill="none" stroke="#59717e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M798 178H740V373H721" stroke="#006b78" fill="none" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730 366l-9 7 9 7" stroke="#006b78" fill="none" stroke-width="3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="721" cy="373" r="5" fill="#006b78"/>
+<path d="M764 172l-10 6 10 6Z" fill="#006b78"/>
+<path d="M798 155H478L370 163L316 171H73" fill="none" stroke="#ac4318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="159" font-size="17" text-anchor="middle" font-weight="600" fill="#ac4318">End · 1</text>
+<path d="M739 147l-14 8 14 8Z M591 147l-14 8 14 8Z M206 163l-14 8 14 8Z" fill="#ac4318"/>
+<path d="M73 171v41" fill="none" stroke="#ac4318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="73" cy="171" r="4.5" fill="#ac4318"/>
+<circle cx="73" cy="212" r="6" fill="#ac4318"/>
+<circle cx="73" cy="212" r="2.3" fill="#fbfaf6"/>
+<text x="370" y="151" font-size="17" text-anchor="middle" font-weight="600" fill="#ac4318">Tap 6 / 7</text>
+<path d="M370 163v41" fill="none" stroke="#ac4318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="370" cy="163" r="4.5" fill="#ac4318"/>
+<circle cx="370" cy="204" r="6" fill="#ac4318"/>
+<circle cx="370" cy="204" r="2.3" fill="#fbfaf6"/>
+<text x="694" y="143" font-size="17" text-anchor="middle" font-weight="600" fill="#ac4318">Feed 12 / 13</text>
+<path d="M694 155v41" fill="none" stroke="#ac4318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="694" cy="155" r="4.5" fill="#ac4318"/>
+<circle cx="694" cy="196" r="6" fill="#ac4318"/>
+<circle cx="694" cy="196" r="2.3" fill="#fbfaf6"/>
+<path d="M740 381L758 399V445H685" stroke="#006b78" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="678" y="451" fill="#006b78" font-size="15" text-anchor="end" font-weight="700">Pixel 1   •   Data in at bottom right</text>
+<path d="M25 466H775" stroke="#c4ccca" fill="none" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="452" fill="#182e38" font-size="14" text-anchor="start" font-weight="500">Data ends at top left</text>
+<text x="400" y="492" font-size="15" text-anchor="middle" font-weight="600" fill="#182e38">Both cables enter from the right. Only data and GND run down to pixel 1.</text>
+<text x="400" y="518" font-size="14" text-anchor="middle" font-weight="600" fill="#59717e">Hidden pixels at each tap count toward the section on its left.</text>
+</g></g></svg>
