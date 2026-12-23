@@ -2,6 +2,13 @@
 
 Static project documentation published with GitHub Pages.
 
+## Installed display
+[Setup and commissioning](https://mkormendy.github.io/led-facade/#mapping) · [Pixel inspector](https://mkormendy.github.io/led-facade/wled/preview.html) · [Download](wled/Rockface-display.zip)
+
+Five panels, 70 columns, 2,269 visible and 94 concealed pixels. The installed log supersedes the planning worksheet. Each folder in `wled/` contains a partial cfg.json for reference, original presets, a verified map and a CSV address lookup. Private network settings and credentials are excluded. Keep controller backups before replacing presets or maps.
+
+From `wled/`, run `python3 generate.py` to rebuild from the corrected measurements. Replace quad1.local and quad2.local in the counter with local addresses before running `python3 wled_pixel_counter.py --local-only`. Use physical testing only before mapping. The native animation needs no computer.
+
 ## Open locally and sync
 Open `index.html` from the checkout, or serve the repository root with `python3 -m http.server`. Run `git pull --ff-only` from the checkout on `main` to get updates. GitHub Pages publishes the root of `main`.
 

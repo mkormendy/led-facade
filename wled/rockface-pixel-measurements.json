@@ -1,0 +1,937 @@
+{
+  "format": "rockface-measurements-v1",
+  "indexConvention": "physical 1-based; outputStart 0-based",
+  "panels": [
+    {
+      "panel": 1,
+      "columnEnds": [],
+      "hidden": [
+        1
+      ],
+      "lastPhysicalPixel": 421,
+      "junctionHidden": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 3,
+        "13": 1
+      },
+      "draftCounts": {
+        "1": 28,
+        "2": 28,
+        "3": 28,
+        "4": 28,
+        "5": 28,
+        "6": 28,
+        "7": 28,
+        "8": 29,
+        "9": 29,
+        "10": 30,
+        "11": 30,
+        "12": 30,
+        "13": 30,
+        "14": 30
+      },
+      "hiddenColumnHints": {},
+      "leadingHidden": 1,
+      "trailingHidden": 0,
+      "orientation": "top-left",
+      "host": "quad1.local",
+      "controller": "Rockface 1 Dig-Quad V4",
+      "outputStart": 0,
+      "reversed": true,
+      "outputNumber": 1,
+      "configuredOutputLength": 421,
+      "manualHidden": [],
+      "junctions": [
+        {
+          "afterColumn": 1,
+          "beforeColumn": 2,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 2,
+          "beforeColumn": 3,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 3,
+          "beforeColumn": 4,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 4,
+          "beforeColumn": 5,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 5,
+          "beforeColumn": 6,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 6,
+          "beforeColumn": 7,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 7,
+          "beforeColumn": 8,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 8,
+          "beforeColumn": 9,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 9,
+          "beforeColumn": 10,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 10,
+          "beforeColumn": 11,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 11,
+          "beforeColumn": 12,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 12,
+          "beforeColumn": 13,
+          "position": "top",
+          "hiddenCount": 3,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 13,
+          "beforeColumn": 14,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ],
+      "panelOffsets": [
+        {
+          "position": "start",
+          "edge": "top",
+          "hiddenCount": 1,
+          "confirmed": true,
+          "firstHiddenPixel": 1,
+          "lastHiddenPixel": 1
+        },
+        {
+          "position": "end",
+          "edge": "top",
+          "hiddenCount": 0,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ]
+    },
+    {
+      "panel": 2,
+      "hidden": [
+        1
+      ],
+      "columnEnds": [],
+      "lastPhysicalPixel": null,
+      "draftCounts": {
+        "1": 33,
+        "2": 33,
+        "3": 33,
+        "4": 33,
+        "5": 33,
+        "6": 33,
+        "7": 34,
+        "8": 34,
+        "9": 34,
+        "10": 35,
+        "11": 35,
+        "12": 36,
+        "13": 36,
+        "14": 36,
+        "15": 37,
+        "16": 37,
+        "17": 37,
+        "18": 38,
+        "19": 38,
+        "20": 38,
+        "21": 39,
+        "22": 39,
+        "23": 39
+      },
+      "host": "quad1.local",
+      "controller": "Rockface 1 Dig-Quad V4",
+      "outputNumber": 2,
+      "outputStart": 421,
+      "configuredOutputLength": 851,
+      "reversed": false,
+      "leadingHidden": 1,
+      "junctionHidden": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 2,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 2,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 2,
+        "18": 1,
+        "19": 2,
+        "20": 1,
+        "21": 1,
+        "22": 1
+      },
+      "trailingHidden": 1,
+      "orientation": "bottom-right",
+      "manualHidden": [],
+      "junctions": [
+        {
+          "afterColumn": 1,
+          "beforeColumn": 2,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 2,
+          "beforeColumn": 3,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 3,
+          "beforeColumn": 4,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 4,
+          "beforeColumn": 5,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 5,
+          "beforeColumn": 6,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 6,
+          "beforeColumn": 7,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 7,
+          "beforeColumn": 8,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 8,
+          "beforeColumn": 9,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 9,
+          "beforeColumn": 10,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 10,
+          "beforeColumn": 11,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 11,
+          "beforeColumn": 12,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 12,
+          "beforeColumn": 13,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 13,
+          "beforeColumn": 14,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 14,
+          "beforeColumn": 15,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 15,
+          "beforeColumn": 16,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 16,
+          "beforeColumn": 17,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 17,
+          "beforeColumn": 18,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 18,
+          "beforeColumn": 19,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 19,
+          "beforeColumn": 20,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 20,
+          "beforeColumn": 21,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 21,
+          "beforeColumn": 22,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 22,
+          "beforeColumn": 23,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ],
+      "panelOffsets": [
+        {
+          "position": "start",
+          "edge": "bottom",
+          "hiddenCount": 1,
+          "confirmed": true,
+          "firstHiddenPixel": 1,
+          "lastHiddenPixel": 1
+        },
+        {
+          "position": "end",
+          "edge": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ]
+    },
+    {
+      "panel": 3,
+      "hidden": [
+        1
+      ],
+      "columnEnds": [],
+      "lastPhysicalPixel": null,
+      "draftCounts": {
+        "1": 30,
+        "2": 30,
+        "3": 29,
+        "4": 29,
+        "5": 29,
+        "6": 28,
+        "7": 28,
+        "8": 28,
+        "9": 28,
+        "10": 28,
+        "11": 28,
+        "12": 28,
+        "13": 28
+      },
+      "leadingHidden": 1,
+      "controller": "Rockface 2 Dig-Quad V4",
+      "host": "quad2.local",
+      "outputStart": 0,
+      "configuredOutputLength": 388,
+      "reversed": false,
+      "junctionHidden": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 2,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1
+      },
+      "trailingHidden": 1,
+      "outputNumber": 1,
+      "orientation": "bottom-right",
+      "manualHidden": [],
+      "junctions": [
+        {
+          "afterColumn": 1,
+          "beforeColumn": 2,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 2,
+          "beforeColumn": 3,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 3,
+          "beforeColumn": 4,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 4,
+          "beforeColumn": 5,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 5,
+          "beforeColumn": 6,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 6,
+          "beforeColumn": 7,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 7,
+          "beforeColumn": 8,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 8,
+          "beforeColumn": 9,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 9,
+          "beforeColumn": 10,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 10,
+          "beforeColumn": 11,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 11,
+          "beforeColumn": 12,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 12,
+          "beforeColumn": 13,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ],
+      "panelOffsets": [
+        {
+          "position": "start",
+          "edge": "bottom",
+          "hiddenCount": 1,
+          "confirmed": true,
+          "firstHiddenPixel": 1,
+          "lastHiddenPixel": 1
+        },
+        {
+          "position": "end",
+          "edge": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ]
+    },
+    {
+      "panel": 4,
+      "hidden": [
+        1
+      ],
+      "columnEnds": [],
+      "lastPhysicalPixel": null,
+      "host": "quad2.local",
+      "controller": "Rockface 2 Dig-Quad V4",
+      "outputNumber": 2,
+      "outputStart": 388,
+      "configuredOutputLength": 405,
+      "reversed": false,
+      "draftCounts": {
+        "1": 40,
+        "2": 40,
+        "3": 40,
+        "4": 40,
+        "5": 39,
+        "6": 39,
+        "7": 39,
+        "8": 38,
+        "9": 38,
+        "10": 38
+      },
+      "leadingHidden": 1,
+      "junctionHidden": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 2,
+        "9": 1
+      },
+      "trailingHidden": 1,
+      "orientation": "top-right",
+      "manualHidden": [],
+      "junctions": [
+        {
+          "afterColumn": 1,
+          "beforeColumn": 2,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 2,
+          "beforeColumn": 3,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 3,
+          "beforeColumn": 4,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 4,
+          "beforeColumn": 5,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 5,
+          "beforeColumn": 6,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 6,
+          "beforeColumn": 7,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 7,
+          "beforeColumn": 8,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 8,
+          "beforeColumn": 9,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 9,
+          "beforeColumn": 10,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ],
+      "panelOffsets": [
+        {
+          "position": "start",
+          "edge": "top",
+          "hiddenCount": 1,
+          "confirmed": true,
+          "firstHiddenPixel": 1,
+          "lastHiddenPixel": 1
+        },
+        {
+          "position": "end",
+          "edge": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ]
+    },
+    {
+      "panel": 5,
+      "hidden": [
+        1
+      ],
+      "columnEnds": [],
+      "lastPhysicalPixel": null,
+      "host": "quad2.local",
+      "controller": "Rockface 2 Dig-Quad V4",
+      "outputNumber": 3,
+      "outputStart": 793,
+      "configuredOutputLength": 298,
+      "reversed": false,
+      "draftCounts": {
+        "1": 27,
+        "2": 27,
+        "3": 28,
+        "4": 28,
+        "5": 28,
+        "6": 29,
+        "7": 29,
+        "8": 29,
+        "9": 29,
+        "10": 29
+      },
+      "leadingHidden": 1,
+      "junctionHidden": {
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 2,
+        "9": 1
+      },
+      "trailingHidden": 2,
+      "orientation": "top-right",
+      "manualHidden": [],
+      "junctions": [
+        {
+          "afterColumn": 1,
+          "beforeColumn": 2,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 2,
+          "beforeColumn": 3,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 3,
+          "beforeColumn": 4,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 4,
+          "beforeColumn": 5,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 5,
+          "beforeColumn": 6,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 6,
+          "beforeColumn": 7,
+          "position": "top",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 7,
+          "beforeColumn": 8,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 8,
+          "beforeColumn": 9,
+          "position": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        },
+        {
+          "afterColumn": 9,
+          "beforeColumn": 10,
+          "position": "bottom",
+          "hiddenCount": 1,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ],
+      "panelOffsets": [
+        {
+          "position": "start",
+          "edge": "top",
+          "hiddenCount": 1,
+          "confirmed": true,
+          "firstHiddenPixel": 1,
+          "lastHiddenPixel": 1
+        },
+        {
+          "position": "end",
+          "edge": "top",
+          "hiddenCount": 2,
+          "confirmed": false,
+          "firstHiddenPixel": null,
+          "lastHiddenPixel": null
+        }
+      ]
+    }
+  ]
+}
